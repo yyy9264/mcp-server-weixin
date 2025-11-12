@@ -1,5 +1,5 @@
 server:
-#  port: 7071
+  port: 8102
   servlet:
     encoding:
       charset: UTF-8
@@ -11,7 +11,7 @@ spring:
     name: mcp-server-weixin
   main:
     banner-mode: off
-    web-application-type: none
+#    web-application-type: none
   ai:
     mcp:
       server:
@@ -27,8 +27,8 @@ weixin:
     touser: oJQT52KyEHiYPDgNNzXYix9aM_ns
 
 logging:
-  pattern:
-    console:
+#  pattern:
+#    console:
   file:
     name: data/log/${spring.application.name}.log
 
