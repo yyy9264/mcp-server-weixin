@@ -20,11 +20,11 @@ spring:
 
 weixin:
   api:
-    original_id: gh_e067c267e056
-    app-id: wx5a228ff69e28a91f
-    app-secret: 0bea03aa1310bac050aae79dd8703928
-    template_id: O8qI6gy75F-bXfPiQugInTMLA0MRzaMff9WSBb16cFk
-    touser: or0Ab6ivwmypESVp_bYuk92T6SvU
+    original_id: gh_e17647cee6b2
+    app-id: wxc067c0ca07209b55
+    app-secret: 3df757d306c6e4825cb2bd29b32c2a6a
+    template_id: p1WCJifqEYgfYfhUWkV2BIhOiHREF9f6fmEgPQNGf4k
+    touser: oJQT52KyEHiYPDgNNzXYix9aM_ns
 
 logging:
   pattern:

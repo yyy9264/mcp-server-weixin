@@ -26,10 +26,11 @@ public class WeiXiPort implements IWeiXiPort {
 
     @Resource
     private IWeixinApiService weixinApiService;
-
+    // 缓存 accessToken
     @Resource
     private Cache<String, String> weixinAccessToken;
 
+    // 微信模板消息发送
     @Override
     public WeiXinNoticeFunctionResponse weixinNotice(WeiXinNoticeFunctionRequest request) throws IOException {
         // 1. 获取 accessToken

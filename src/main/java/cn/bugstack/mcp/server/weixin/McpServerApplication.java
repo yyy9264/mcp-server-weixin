@@ -31,6 +31,7 @@ public class McpServerApplication implements CommandLineRunner {
 
     @Bean
     public IWeixinApiService weixinApiService() {
+        // 创建并配置 Retrofit 实例，用于与微信 API 通信
         Retrofit retrofit = new Retrofit.Builder()
                 .baseUrl("https://api.weixin.qq.com/")
                 .addConverterFactory(JacksonConverterFactory.create())
@@ -38,18 +39,22 @@ public class McpServerApplication implements CommandLineRunner {
         return retrofit.create(IWeixinApiService.class);
     }
 
+    //创建一个 Guava Cache 实例，用于缓存微信访问令牌
     @Bean(name = "weixinAccessToken")
     public Cache<String, String> weixinAccessToken() {
         return CacheBuilder.newBuilder()
                 .expireAfterWrite(2, TimeUnit.HOURS)
                 .build();
     }
-
+    // 创建一个工具回调提供者，这是 MCP 框架的一部分
+    //将 WeiXinNoticeService 注册为工具对象，使其可以通过 MCP 协议被调用
+    //这允许外部系统（如 AI 助手）通过 MCP 协议调用微信通知功能
     @Bean
     public ToolCallbackProvider weixinTools(WeiXinNoticeService weiXinNoticeService) {
         return MethodToolCallbackProvider.builder().toolObjects(weiXinNoticeService).build();
     }
 
+    // 启动时配置检查：检查微信api配置的完整性
     @Override
     public void run(String... args) throws Exception {
         log.info("check properties ...");
